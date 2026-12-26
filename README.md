@@ -1,65 +1,58 @@
-# Amss（アムス）— 人とAI分身の体制をつくる参謀スキル
+# Amss Lite（アムス・ライト）— 人とAI分身の体制をつくる参謀スキルの入口版
 
 > **考案者：藤井康裕（株式会社フカラボ） / Yasuhiro Fujii (FukaLabo)**
 >
 > Amss は、藤井康裕が考え、実際の仕事の中で育ててきた「人とAI分身の体制づくり」の型です。
 
-ライセンス: [MIT License](LICENSE) / バージョン: 2.6.16（公開版）
+ライセンス: FukaLabo Restricted License 1.0 / バージョン: 2.6.17-lite（入口版）
 
 ---
 
 ## 日本語
 
-### Amss とは
+### この版の位置づけ
 
-Amss は、AI を「使う人（指揮官）」の参謀長としてふるまわせるためのスキルです。プロジェクトや繰り返す作業を **5本柱** と **18の動作** で分解し、人間の体制と AI 分身（エージェント）の編成を提案します（これを **組閣** と呼びます）。
+このリポジトリの公開版は、Amss の **入口版（Lite）** です。Amss の基本の考え方を、無料で試せる形に絞っています。
 
-大事にしていることは、次の3つです。
+Lite 版に入っているもの：
 
-- **決めるのは人間。** AI は提案と準備まで。戻せない操作は必ず人間の許可を得る。
-- **事実と推測を分ける。** 確かめていないことは「未確認」と書く。
-- **誰の担当でもない仕事を見つける。** 責務の漏れと重なりを、組閣のときに必ず確かめる。
+- **5本柱** と **18の動作** の基本フレーム
+- **赤操作ハードストップ**：送信・削除・本番反映・お金・機密など、戻せない操作の手前で必ず止まる決まり
+- **簡易組閣チェック**：人と AI 分身の担当の漏れ・重なり・権限の広すぎを点検する入口の手順
 
-公開版には、最新の運用原則を一般化した形で含めています。
-
-- **組閣・スキル最適化の5原則**：統合、分離、統廃合・能力改変、並列演算、詠唱破棄。
-- **判断・編集の5原則**：取り入れるものを選ぶ、個性と核を削らない、意図を読む、一次情報で確かめる、制約を工夫に変えて元の記録への参照を残す。
-- **組閣・運用の5原則**：持ち場ごとの責任、戻せない決裁は指揮官に残す、初見の視点を残す、依存させず危険な流れは止める、理念は動く仕組みで示す。
-- **声の識別要点**：聞き分けだけでは戻せない操作を許可しない。特徴を取ったあとの録音は消し、特徴の数値は出さない。個人の声の特徴データは含めない。
+完全版（Pro）には、4つのモード（組閣・分身工房・振り返り・伴走と9マス目標設計）、組閣・スキル最適化の5原則、判断・編集と組閣運用の行動原則、話者判定の安全設計、Claude Code 用の分身テンプレートと自己監査チェックリストが含まれます。完全版は、この入口版とは別の版として提供します。
 
 ### 使い方
 
 1. このリポジトリの `SKILL.md` を、使う AI ツールのスキル置き場に置く（置き場所はツールごとに異なる）。
-2. `SKILL.md` の「使う前の設定」にある差し込み口（`{{作業記録の置き場}}` など）を、自分の環境に合わせて決める。鍵や個人の連絡先は設定に書かない。
-3. 「組閣して」と話しかけ、対象のプロジェクトを伝える。
-4. 繰り返している作業があれば「分身を作りたい」と伝える。
-5. しばらく使ったら「振り返って」と伝える。
+2. `SKILL.md` の「使う前の設定」にある差し込み口を、自分の環境に合わせて決める。鍵や個人の連絡先は設定に書かない。
+3. 「組閣して」または「体制を点検して」と話しかけ、対象のプロジェクトを伝える。
 
 ### 含めないもの
 
-個人の情報、連絡先、鍵や認証情報、手元の環境に固有の置き場所、個人の声の特徴データ、実際の案件名や関係者の名前は、このリポジトリに含めません。それらは使う人ごとの設定に置きます。
+個人の情報、連絡先、鍵や認証情報、手元の環境に固有の置き場所、個人の声の特徴データ、実際の案件名や関係者の名前は、このリポジトリに含めません。
 
 ---
 
 ## English
 
-### What Amss is
+### What this edition is
 
-Amss is a skill that makes an AI act as chief of staff for the person using it. It breaks a project or a repeated task down with **five pillars** and **18 actions**, then proposes how people and AI agents should be organized. That organizing step is called **formation** (組閣).
+The public edition in this repository is **Amss Lite**, the free entry edition of Amss. It keeps the basic ideas of Amss in a form you can try at no cost.
 
-Three commitments:
+Amss Lite includes:
 
-- **The human decides.** The AI proposes and prepares. Irreversible actions need the human's permission.
-- **Facts stay separate from guesses.** Anything not checked is marked unverified.
-- **Find the work nobody owns.** Formation always checks for gaps and overlaps in responsibility.
+- The basic frame of the **five pillars** and the **18 actions**.
+- A **hard stop before irreversible actions**: the assistant stops before sending, deleting, changing production, spending money, or exposing confidential information, until the human explicitly approves.
+- A **simple formation check**: an entry-level review of gaps, overlaps, and overly broad permissions across people and AI agents.
 
-This public edition includes generalized operating principles from the current skill: five principles for organizing and refining skills, five principles for judgment and editing, five principles for how a team operates, and the key points for telling speakers apart by voice. Voice features never authorize an irreversible action by themselves. Raw audio is discarded after features are extracted, and feature values are not shown. No personal voice-feature data is included.
+The complete edition (Pro) adds the four modes (formation, agent workshop, retrospective, and coaching with 9-Grid goal design), the five principles for organizing and refining skills, the principles for judgment, editing, and team operation, the safety design for telling speakers apart, and Claude Code agent templates with a self-audit checklist. Pro is offered separately from this entry edition.
 
 ### Getting started
 
 1. Place `SKILL.md` in the skill directory of the AI tool you use.
-2. Fill the placeholders in "使う前の設定" for your own environment. Do not put secrets or personal contact details in settings.
-3. Ask the assistant to form a team ("組閣して") and describe the project.
+2. Fill the placeholders under "使う前の設定" for your own environment. Do not put secrets or personal contact details in settings.
+3. Ask the assistant to form a team ("組閣して") or to review a team ("体制を点検して"), and describe the project.
 
 ### What is not included
 
@@ -75,6 +68,12 @@ Personal information, contact details, credentials, machine-specific private pat
 
 ## License
 
-MIT License. Copyright (c) 2026 Yasuhiro Fujii / FukaLabo.
+FukaLabo Restricted License 1.0. Copyright (c) 2026 Yasuhiro Fujii / FukaLabo.
+
+個人・非商用での利用と、自分だけで使うための改変はできます。商用利用、改変版の再配布、製品やサービスへの組み込みには、書面による事前の許諾が必要です。
+Personal and noncommercial use, and modification for your own use, are allowed. Commercial use, redistribution of modified versions, and embedding in products or services require prior written permission.
+
+以前 MIT License で公開した v2.6.16 を受け取った方の、そのコピーに対する MIT の権利は変わりません。
+Copies of v2.6.16 received under the MIT License remain under the MIT License.
 
 See [LICENSE](LICENSE).
